@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <title>منظّم الوقت</title>
+
+    <style>
+        body {
+            font-family: "Tahoma", sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 15px #ccc;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #eef3f7;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .delete {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>منظّم الوقت</h1>
+
+    <div class="container">
+        <h3>أضف مهمة جديدة</h3>
+
+        <input id="taskInput" type="text" placeholder="اكتب اسم المهمة...">
+        <input id="timeInput" type="time">
+
+        <button onclick="addTask()">إضافة المهمة</button>
+
+        <h3>المهام اليومية</h3>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            const taskText = document.getElementById("taskInput").value;
+            const taskTime = document.getElementById("timeInput").value;
+
+            if (taskText === "" || taskTime === "") {
+                alert("الرجاء إدخال المهمة والوقت");
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.innerHTML = `${taskText} - <strong>${taskTime}</strong>
+            <button class="delete" onclick="this.parentElement.remove()">حذف</button>`;
+
+            document.getElementById("taskList").appendChild(li);
+
+            document.getElementById("taskInput").value = "";
+            document.getElementById("timeInput").value = "";
+        }
+    </script>
+
+</body>
+</html>
